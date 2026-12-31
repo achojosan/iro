@@ -10,7 +10,7 @@
 
 ![macOS 27](https://img.shields.io/badge/macOS-27-3F4F74?style=flat-square&logo=apple&logoColor=white) ![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-arm64-3F4F74?style=flat-square) ![Swift 6](https://img.shields.io/badge/Swift-6-C08A6E?style=flat-square&logo=swift&logoColor=white) ![SwiftUI](https://img.shields.io/badge/SwiftUI-nativa-C08A6E?style=flat-square)
 
-**[Descargar](https://github.com/achojosan/iro/releases/latest/download/Iro.dmg)** · [Qué hace](#qué-hace) · [Instalar](#instalar) · [Compilar](#compilar) · [Cómo funciona](app/README.md)
+**[Descargar](https://github.com/achojosan/iro/releases/latest/download/Iro.dmg)** · [Web](https://iro.achojosan.com) · [Qué hace](#qué-hace) · [Instalar](#instalar) · [Compilar](#compilar) · [Cómo funciona](app/README.md)
 
 </div>
 
