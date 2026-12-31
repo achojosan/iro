@@ -1,0 +1,6 @@
+.DS_Store
+build/
+dist/
+*.xcodeproj/
+# El icono de la carpeta. Con la barra: sin ella, también ignoraría App/Icono.
+/Icon?
