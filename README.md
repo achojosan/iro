@@ -10,7 +10,7 @@
 
 ![macOS 27](https://img.shields.io/badge/macOS-27-3F4F74?style=flat-square&logo=apple&logoColor=white) ![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-arm64-3F4F74?style=flat-square) ![Swift 6](https://img.shields.io/badge/Swift-6-C08A6E?style=flat-square&logo=swift&logoColor=white) ![SwiftUI](https://img.shields.io/badge/SwiftUI-nativa-C08A6E?style=flat-square)
 
-**[Descargar](https://github.com/achojosan/iro/releases/latest)** · [Qué hace](#qué-hace) · [Instalar](#instalar) · [Compilar](#compilar) · [Cómo funciona](app/README.md)
+**[Descargar](https://github.com/achojosan/iro/releases/latest/download/Iro.dmg)** · [Qué hace](#qué-hace) · [Instalar](#instalar) · [Compilar](#compilar) · [Cómo funciona](app/README.md)
 
 </div>
 
@@ -45,7 +45,7 @@ leer su nombre. Es una app nativa, funciona sin conexión y no depende de nada e
 
 Necesitas macOS 27 y un Mac con Apple Silicon.
 
-1. [Descarga Iro](https://github.com/achojosan/iro/releases/latest), abre el archivo y arrastra la app a Aplicaciones.
+1. [Descarga Iro](https://github.com/achojosan/iro/releases/latest/download/Iro.dmg), abre el archivo y arrastra la app a Aplicaciones.
 2. Ábrela. La primera vez, macOS la bloqueará.
 3. Ve a **Ajustes del Sistema › Privacidad y seguridad** y pulsa **Abrir igualmente**.
 

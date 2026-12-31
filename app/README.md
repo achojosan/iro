@@ -19,6 +19,14 @@ herramientas/dmg.sh
 
 El fondo lo dibuja `herramientas/fondo/main.swift` con las carpetas que pinta la propia app, y el sonido sale de `herramientas/sonido.py`.
 
+## Publicar una versión
+
+El archivo se sube siempre como `Iro.dmg`: la web y el README enlazan a `releases/latest/download/Iro.dmg`.
+
+```bash
+cp dist/Iro-<versión>.dmg /tmp/Iro.dmg && gh release create v<versión> /tmp/Iro.dmg --title "Iro <versión>"
+```
+
 ## Cómo funciona
 
 - `App/Icono`: recolorea la carpeta del propio sistema y dibuja cada tamaño por separado. Se aplica con `NSWorkspace.setIcon`,
