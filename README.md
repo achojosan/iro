@@ -1,50 +1,82 @@
-# Iro
+<div align="center">
 
-App nativa de macOS para poner iconos a las carpetas. SwiftUI, macOS 27, sin dependencias ni conexión.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/portada-oscuro.webp">
+  <img src=".github/portada-claro.webp" alt="Iro: ponle color a tus carpetas" width="100%">
+</picture>
 
-El símbolo es い, la primera letra de いろ (*iro*, «color») y del *iroha*, el poema que durante siglos fue el orden
-alfabético japonés. El trazo grande recoge; el pequeño pone el color.
+<br>
+<br>
 
-- **Listos:** 52 iconos con su color y su símbolo, por temas. Los que guardes aparecen en «Tuyos» y se ordenan arrastrando.
-- **Del proyecto:** al elegir una carpeta, busca en ella logotipos (`.icon`, `AppIcon`, `.icns`, favicon, `logo.svg`…) y colores
-  (`AccentColor`, variables CSS, `theme-color`, `colors.xml`…) y propone iconos hechos con ellos. Solo lee.
-- **Símbolos, emoji o tu propia imagen**, que se puede grabar en la carpeta si tiene fondo transparente.
-- **Color propio:** el último hueco de los colores abre un mezclador con cuentagotas y código. Se recuerda el último.
-- **Varias carpetas a la vez**, deshacer (⌘Z) y restaurar el icono original (⌘⌫).
+![macOS 27](https://img.shields.io/badge/macOS-27-3F4F74?style=flat-square&logo=apple&logoColor=white) ![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-arm64-3F4F74?style=flat-square) ![Swift 6](https://img.shields.io/badge/Swift-6-C08A6E?style=flat-square&logo=swift&logoColor=white) ![SwiftUI](https://img.shields.io/badge/SwiftUI-nativa-C08A6E?style=flat-square)
 
-- **Un sonido breve** al aplicar. Usa el volumen de los avisos y calla si los efectos de sonido del sistema están desactivados.
+**[Descargar](https://github.com/achojosan/iro/releases/latest)** · [Qué hace](#qué-hace) · [Instalar](#instalar) · [Compilar](#compilar) · [Cómo funciona](app/README.md)
+
+</div>
+
+Las carpetas del Finder son todas azules e iguales. Iro les pone un color y un símbolo para que encuentres la que buscas sin
+leer su nombre. Es una app nativa, funciona sin conexión y no depende de nada externo.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/ventana-oscuro.webp">
+  <img src=".github/ventana-claro.webp" alt="Ventana de Iro: a la izquierda, la carpeta con su color; a la derecha, los iconos listos para usar" width="100%">
+</picture>
+
+## Qué hace
+
+- **52 iconos listos**, con su color y su símbolo, ordenados por temas. También puedes guardar los tuyos.
+- **El logo y los colores de tu proyecto.** Eliges la carpeta de una app o una web y Iro busca en ella el icono, el favicon, el
+  logo y los colores del código, y te propone carpetas ya hechas.
+- **Símbolos, emoji o tu propia imagen**, sobre ocho colores o el que tú elijas.
+- **Nítido en cualquier tamaño.** Cada icono se dibuja siete veces, de 16 a 1024 píxeles, con el trazo más grueso en los pequeños.
+- **Varias carpetas a la vez**, y siempre con vuelta atrás: deshacer o restaurar el icono original.
+- **Privado.** Los archivos de tus proyectos solo los lee, y nada sale de tu Mac.
+
+| Atajo | Acción |
+| :-- | :-- |
+| <kbd>⌘</kbd> <kbd>O</kbd> | Elegir carpeta |
+| <kbd>⌘</kbd> <kbd>↩</kbd> | Aplicar el icono |
+| <kbd>⌘</kbd> <kbd>⌫</kbd> | Restaurar el icono original |
+| <kbd>⌘</kbd> <kbd>Z</kbd> | Deshacer |
+| <kbd>⌘</kbd> <kbd>S</kbd> | Guardar en «Tuyos» |
+| <kbd>⌘</kbd> <kbd>F</kbd> | Buscar |
 
 ## Instalar
 
-Abre `Iro-<versión>.dmg` y arrastra Iro a Aplicaciones. Necesita macOS 27 y un Mac con Apple Silicon.
+Necesitas macOS 27 y un Mac con Apple Silicon.
 
-La app aún no está firmada con un certificado Developer ID ni notarizada. Si te descargas el DMG, macOS la bloqueará la primera
-vez: hay que permitirla en Ajustes del Sistema › Privacidad y seguridad › «Abrir igualmente».
+1. [Descarga Iro](https://github.com/achojosan/iro/releases/latest), abre el archivo y arrastra la app a Aplicaciones.
+2. Ábrela. La primera vez, macOS la bloqueará.
+3. Ve a **Ajustes del Sistema › Privacidad y seguridad** y pulsa **Abrir igualmente**.
+
+El bloqueo aparece porque Iro aún no está verificada por Apple. Si lo prefieres, puedes revisar el código y compilarla tú.
 
 ## Compilar
 
-```bash
-xcodegen generate && xcodebuild -project Iro.xcodeproj -scheme Iro -configuration Release -derivedDataPath build build
-```
-
-La app queda en `build/Build/Products/Release/Iro.app`. Las pruebas: el mismo comando con `test` y sin `-configuration Release`.
-
-Para crear el instalador en `dist/`:
+Hacen falta Xcode, con el SDK de macOS 27, y [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ```bash
-herramientas/dmg.sh
+git clone https://github.com/achojosan/iro.git
+cd iro/app
+xcodegen generate
+xcodebuild -project Iro.xcodeproj -scheme Iro -configuration Release -derivedDataPath build build
+open build/Build/Products/Release/Iro.app
 ```
 
-El fondo lo dibuja `herramientas/fondo/main.swift` con las carpetas que pinta la propia app, y el sonido sale de `herramientas/sonido.py`.
+El [README de la app](app/README.md) explica cómo está hecha y cómo crear el instalador.
 
-## Cómo funciona
+## El nombre
 
-- `App/Icono`: recolorea la carpeta del propio sistema y dibuja cada tamaño por separado. Se aplica con `NSWorkspace.setIcon`,
-  que guarda un archivo oculto `Icon\r` dentro de la carpeta. En un repositorio aparece como archivo sin seguimiento.
-- `App/Proyecto`: lectura de logotipos y colores.
-- `App/Vistas`: la interfaz. `StageView` es la carpeta y sus acciones, `PigmentRail` los colores, `ColorMixer` el color propio y `TrayView` la galería.
-  El movimiento está en `Motion.swift` y el teñido en `Dye.swift`.
-- `LaunchView`: el arranque. Los trazos del símbolo están en `BrandStroke`; si cambian, hay que rehacer también los SVG
-  de `AppIcon.icon`.
-- Tus presets se guardan en `~/Library/Application Support/Iro/presets.json`.
-- En `TrayView`, no meter las rejillas en un `LazyVStack`: SwiftUI se cierra al cambiar de pestaña (macOS 27.2).
+いろ se lee *iro* y significa «color» en japonés. El símbolo es い, su primera letra: el trazo grande recoge y el pequeño pone el color.
+
+## Licencia
+
+Iro es de código abierto, con licencia [MIT](LICENSE). Los símbolos y la carpeta del sistema son de Apple.
+
+---
+
+<div align="center">
+
+Hecha por [achojosan](https://achojosan.com)
+
+</div>

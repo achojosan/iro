@@ -4,3 +4,5 @@ dist/
 *.xcodeproj/
 # El icono de la carpeta. Con la barra: sin ella, también ignoraría App/Icono.
 /Icon?
+# La web está en su propio repositorio.
+/web/
